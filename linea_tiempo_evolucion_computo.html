@@ -1,0 +1,272 @@
+
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+  margin: 0;
+}
+
+/* Título */
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+/* Botones */
+.era-btn {
+  background: white;
+  border: 1px solid #dcdde1;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: all .3s ease;
+  font-size: 12px;
+  flex: 1;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.era-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.era-btn.active {
+  background: #948efa;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+
+/* Tarjetas */
+.detail-card {
+  background: white;
+  border-radius: 15px;
+  padding: 18px;
+  display: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  animation: fadeIn 0.4s ease;
+}
+
+.detail-card.visible {
+  display: block;
+}
+
+/* Chips */
+.spec-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin: 4px 4px 0 0;
+  background: #eef2ff;
+  color: #ffffff;
+}
+
+/* Barra de progreso */
+#progress {
+  height: 4px !important;
+  border-radius: 5px;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botones navegación */
+button {
+  transition: all .2s ease;
+}
+
+button:hover {
+  background: #f1f2f6;
+}
+</style>
+
+<div style="padding:4px 0 10px; font-size:14px; font-weight:500">El museo en el aula — línea de tiempo interactiva</div>
+
+<!-- Timeline bar -->
+<div style="position:relative; height:40px; margin:0 0 16px">
+  <div style="position:absolute; top:50%; left:0; right:0; height:2px; background:var(--color-border-tertiary); transform:translateY(-50%)"></div>
+  <div id="progress" style="position:absolute; top:50%; left:0; width:12%; height:2px; background:var(--color-text-info); transform:translateY(-50%); transition:width .4s ease"></div>
+  <div style="position:absolute; top:50%; left:0%; transform:translate(-50%,-50%)"><div style="width:12px;height:12px;border-radius:50%;border:2px solid var(--color-text-info);background:var(--color-background-primary)" id="dot0"></div></div>
+  <div style="position:absolute; top:50%; left:33%; transform:translate(-50%,-50%)"><div style="width:12px;height:12px;border-radius:50%;border:2px solid var(--color-border-secondary);background:var(--color-background-primary)" id="dot1"></div></div>
+  <div style="position:absolute; top:50%; left:66%; transform:translate(-50%,-50%)"><div style="width:12px;height:12px;border-radius:50%;border:2px solid var(--color-border-secondary);background:var(--color-background-primary)" id="dot2"></div></div>
+  <div style="position:absolute; top:50%; left:100%; transform:translate(-50%,-50%)"><div style="width:12px;height:12px;border-radius:50%;border:2px solid var(--color-border-secondary);background:var(--color-background-primary)" id="dot3"></div></div>
+</div>
+
+<!-- Botones de era -->
+<div style="display:flex; gap:8px; margin-bottom:14px">
+  <button class="era-btn active" id="btn0" onclick="show(0)">1945–1955<br>Válvulas</button>
+  <button class="era-btn" id="btn1" onclick="show(1)">1959–1970<br>Transistores</button>
+  <button class="era-btn" id="btn2" onclick="show(2)">1977–1985<br>Microprocesadores</button>
+  <button class="era-btn" id="btn3" onclick="show(3)">2000–Hoy<br>Integración masiva</button>
+</div>
+
+<!-- Tarjeta ENIAC -->
+<div class="detail-card visible" id="card0">
+  <div style="display:flex; gap:14px; align-items:flex-start">
+    <svg viewBox="0 0 100 80" width="100" height="80" style="flex-shrink:0">
+      <!-- ENIAC simplificado: paneles de válvulas -->
+      <rect x="5" y="5" width="90" height="70" rx="4" fill="none" stroke="#5F5E5A" stroke-width="1"/>
+      <rect x="12" y="12" width="18" height="56" rx="2" fill="none" stroke="#B4B2A9" stroke-width="0.8"/>
+      <rect x="34" y="12" width="18" height="56" rx="2" fill="none" stroke="#B4B2A9" stroke-width="0.8"/>
+      <rect x="56" y="12" width="18" height="56" rx="2" fill="none" stroke="#B4B2A9" stroke-width="0.8"/>
+      <rect x="78" y="12" width="14" height="56" rx="2" fill="none" stroke="#B4B2A9" stroke-width="0.8"/>
+      <!-- Válvulas de vacío (círculos) -->
+      <circle cx="21" cy="22" r="5" fill="none" stroke="#EF9F27" stroke-width="1"/>
+      <circle cx="21" cy="35" r="5" fill="none" stroke="#EF9F27" stroke-width="1"/>
+      <circle cx="21" cy="48" r="5" fill="none" stroke="#EF9F27" stroke-width="1"/>
+      <circle cx="43" cy="22" r="5" fill="none" stroke="#EF9F27" stroke-width="1"/>
+      <circle cx="43" cy="35" r="5" fill="none" stroke="#EF9F27" stroke-width="1"/>
+      <circle cx="43" cy="48" r="5" fill="none" stroke="#EF9F27" stroke-width="1"/>
+      <circle cx="65" cy="22" r="5" fill="none" stroke="#EF9F27" stroke-width="1"/>
+      <circle cx="65" cy="35" r="5" fill="none" stroke="#EF9F27" stroke-width="1"/>
+      <circle cx="65" cy="48" r="5" fill="none" stroke="#EF9F27" stroke-width="1"/>
+    </svg>
+    <div style="flex:1">
+      <div style="font-size:15px; font-weight:500; margin-bottom:2px">ENIAC (1945)</div>
+      <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:8px">Electronic Numerical Integrator and Computer</div>
+      <div style="font-size:13px; line-height:1.6; margin-bottom:10px">Primera computadora electrónica de propósito general del mundo. Usaba <strong>válvulas de vacío</strong> (tubos termiónicos) como componentes lógicos básicos. Ocupaba 167 m² y consumía 150 kW.</div>
+      <div>
+        <span class="spec-chip" style="background:var(--color-background-warning);color:var(--color-text-warning)">18,000 válvulas de vacío</span>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">5000 sumas/seg</span>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">30 toneladas</span>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">1ª generación</span>
+      </div>
+      <div style="margin-top:10px; font-size:12px; color:var(--color-text-secondary)"><strong>Hito:</strong> Demostró que el cómputo electrónico era posible. Programación por reconfiguración física de cables (no había software como hoy).</div>
+    </div>
+  </div>
+</div>
+
+<!-- IBM 360 -->
+<div class="detail-card" id="card1">
+  <div style="display:flex; gap:14px; align-items:flex-start">
+    <svg viewBox="0 0 100 80" width="100" height="80" style="flex-shrink:0">
+      <rect x="10" y="20" width="80" height="50" rx="5" fill="none" stroke="#185FA5" stroke-width="1.5"/>
+      <rect x="18" y="28" width="26" height="16" rx="2" fill="none" stroke="#378ADD" stroke-width="0.8"/>
+      <rect x="52" y="28" width="26" height="16" rx="2" fill="none" stroke="#378ADD" stroke-width="0.8"/>
+      <!-- Transistores (triángulos pequeños) -->
+      <polygon points="22,50 27,44 32,50" fill="none" stroke="#378ADD" stroke-width="0.8"/>
+      <polygon points="38,50 43,44 48,50" fill="none" stroke="#378ADD" stroke-width="0.8"/>
+      <polygon points="56,50 61,44 66,50" fill="none" stroke="#378ADD" stroke-width="0.8"/>
+      <polygon points="72,50 77,44 82,50" fill="none" stroke="#378ADD" stroke-width="0.8"/>
+      <rect x="28" y="58" width="44" height="6" rx="2" fill="#B5D4F4"/>
+      <!-- Gabinete -->
+      <rect x="10" y="10" width="20" height="14" rx="2" fill="none" stroke="#5F5E5A" stroke-width="0.8"/>
+    </svg>
+    <div style="flex:1">
+      <div style="font-size:15px; font-weight:500; margin-bottom:2px">IBM System/360 (1964)</div>
+      <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:8px">2ª generación — Transistores y circuitos integrados</div>
+      <div style="font-size:13px; line-height:1.6; margin-bottom:10px">Familia de computadoras que introdujo la <strong>compatibilidad entre modelos</strong>. Reemplazó las válvulas por transistores de silicio, reduciendo tamaño, calor y costo exponencialmente.</div>
+      <div>
+        <span class="spec-chip" style="background:var(--color-background-info);color:var(--color-text-info)">Transistores de silicio</span>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">RAM de núcleos magnéticos</span>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">OS/360</span>
+      </div>
+      <div style="margin-top:10px; font-size:12px; color:var(--color-text-secondary)"><strong>Hito:</strong> Primer sistema con arquitectura de conjunto de instrucciones (ISA) compatible entre distintos modelos. Originó el concepto moderno de familia de productos.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Apple II -->
+<div class="detail-card" id="card2">
+  <div style="display:flex; gap:14px; align-items:flex-start">
+    <svg viewBox="0 0 100 80" width="100" height="80" style="flex-shrink:0">
+      <!-- Monitor -->
+      <rect x="25" y="5" width="50" height="38" rx="4" fill="none" stroke="#3B6D11" stroke-width="1.5"/>
+      <rect x="30" y="10" width="40" height="28" rx="2" fill="#EAF3DE"/>
+      <!-- CPU/case -->
+      <rect x="10" y="50" width="80" height="22" rx="4" fill="none" stroke="#3B6D11" stroke-width="1.5"/>
+      <rect x="16" y="55" width="20" height="12" rx="2" fill="none" stroke="#639922" stroke-width="0.8"/>
+      <!-- Chip microprocesador -->
+      <rect x="44" y="54" width="24" height="14" rx="2" fill="#C0DD97"/>
+      <text style="font-size:5.5px; fill:#27500A; font-weight:500" x="56" y="63" text-anchor="middle">MOS 6502</text>
+      <!-- Slots de expansión -->
+      <rect x="72" y="55" width="5" height="12" rx="1" fill="none" stroke="#639922" stroke-width="0.7"/>
+      <rect x="79" y="55" width="5" height="12" rx="1" fill="none" stroke="#639922" stroke-width="0.7"/>
+    </svg>
+    <div style="flex:1">
+      <div style="font-size:15px; font-weight:500; margin-bottom:2px">Apple II (1977)</div>
+      <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:8px">3ª generación — Microprocesadores y computación personal</div>
+      <div style="font-size:13px; line-height:1.6; margin-bottom:10px">Primera computadora personal de éxito masivo. El <strong>microprocesador MOS 6502</strong> integró toda la CPU en un solo chip, haciendo accesible la computación al hogar y la educación.</div>
+      <div>
+        <span class="spec-chip" style="background:var(--color-background-success);color:var(--color-text-success)">MOS 6502 — 1 MHz</span>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">4–48 KB RAM</span>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">Apple DOS</span>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">VisiCalc</span>
+      </div>
+      <div style="margin-top:10px; font-size:12px; color:var(--color-text-secondary)"><strong>Hito:</strong> Democratizó la computación. Introdujo slots de expansión, gráficos en color y un ecosistema de software comercial.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Laptop/Quantum -->
+<div class="detail-card" id="card3">
+  <div style="display:flex; gap:14px; align-items:flex-start">
+    <svg viewBox="0 0 100 80" width="100" height="80" style="flex-shrink:0">
+      <!-- Laptop -->
+      <rect x="15" y="8" width="70" height="46" rx="4" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+      <rect x="20" y="13" width="60" height="36" rx="2" fill="#EEEDFE"/>
+      <rect x="5" y="56" width="90" height="8" rx="2" fill="none" stroke="#534AB7" stroke-width="1.2"/>
+      <!-- Chip cuántico interno -->
+      <rect x="36" y="22" width="28" height="18" rx="3" fill="#AFA9EC"/>
+      <circle cx="42" cy="31" r="3" fill="#7F77DD"/>
+      <circle cx="50" cy="31" r="3" fill="#7F77DD"/>
+      <circle cx="58" cy="31" r="3" fill="#7F77DD"/>
+      <line x1="42" y1="31" x2="50" y2="31" stroke="#EEEDFE" stroke-width="0.8"/>
+      <line x1="50" y1="31" x2="58" y2="31" stroke="#EEEDFE" stroke-width="0.8"/>
+    </svg>
+    <div style="flex:1">
+      <div style="font-size:15px; font-weight:500; margin-bottom:2px">Laptop moderna + Quantum chip (2000–hoy)</div>
+      <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:8px">4ª generación — Integración a gran escala (VLSI/ULSI)</div>
+      <div style="font-size:13px; line-height:1.6; margin-bottom:10px">Miles de millones de transistores en chips de <strong>2–5 nm</strong>. Procesadores con IA integrada (NPU), conectividad ubicua y primeros procesadores cuánticos con <strong>qubits superconductores</strong>.</div>
+      <div>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">3–5 GHz / 24+ núcleos</span>
+        <span class="spec-chip" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">hasta 192 GB RAM</span>
+        <span class="spec-chip" style="background:var(--color-background-info);color:var(--color-text-info)">NPU para IA</span>
+        <span class="spec-chip" style="background:var(--color-background-warning);color:var(--color-text-warning)">Qubits superconductores</span>
+      </div>
+      <div style="margin-top:10px; font-size:12px; color:var(--color-text-secondary)"><strong>Hito:</strong> La Ley de Moore llega a su límite físico. El cómputo cuántico promete resolver problemas intratables para sistemas clásicos (criptografía, simulación molecular).</div>
+    </div>
+  </div>
+</div>
+
+<!-- Navegación -->
+<div style="display:flex; justify-content:space-between; margin-top:14px">
+  <button onclick="prev()" style="padding:6px 14px; border-radius:8px; border:0.5px solid var(--color-border-secondary); background:none; cursor:pointer; color:var(--color-text-secondary); font-size:13px">← Anterior</button>
+  <span id="pos-label" style="font-size:12px; color:var(--color-text-secondary); align-self:center">1 / 4</span>
+  <button onclick="next()" style="padding:6px 14px; border-radius:8px; border:0.5px solid var(--color-border-secondary); background:none; cursor:pointer; color:var(--color-text-secondary); font-size:13px">Siguiente →</button>
+</div>
+
+<p style="font-size:11px; color:var(--color-text-secondary); margin:12px 0 0; padding-top:8px; border-top:0.5px solid var(--color-border-tertiary)">Actividad 4 — Viaje en el tiempo: el museo en el aula</p>
+
+<script>
+var cur = 0;
+var positions = [0,33,66,100];
+var colors = ['#378ADD','#1D9E75','#639922','#534AB7'];
+function show(n){
+  document.getElementById('card'+cur).classList.remove('visible');
+  document.getElementById('btn'+cur).classList.remove('active');
+  document.getElementById('dot'+cur).style.borderColor='var(--color-border-secondary)';
+  cur=n;
+  document.getElementById('card'+cur).classList.add('visible');
+  var btn=document.getElementById('btn'+cur);
+  btn.classList.add('active');
+  btn.style.borderColor=colors[n];
+  btn.style.color=colors[n];
+  document.getElementById('dot'+n).style.borderColor=colors[n];
+  document.getElementById('progress').style.width=positions[n]+'%';
+  document.getElementById('progress').style.background=colors[n];
+  document.getElementById('pos-label').textContent=(n+1)+' / 4';
+}
+function next(){ show((cur+1)%4); }
+function prev(){ show((cur+3)%4); }
+// init color del botón activo
+document.getElementById('btn0').style.borderColor=colors[0];
+document.getElementById('btn0').style.color=colors[0];
+</script>
